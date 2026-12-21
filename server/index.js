@@ -164,6 +164,7 @@ if (process.env.NODE_ENV === 'production') {
 
 app.use(session(sessionConfig));
 
+app.use('/api', require('./routes/discover'));
 app.use('/api', require('./routes/apiRouter'));
 app.use('/auth', require('./routes/authRouter'));
 

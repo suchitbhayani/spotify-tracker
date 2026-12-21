@@ -1,8 +1,28 @@
 # Spotify Tracker
 
-A team prototype for exploring Spotify top artists and generating track suggestions from artist names. React displays top artists. Recommendation endpoints exist separately. The current UI disables the artist selection and automatic recommendation flow.
+Sign in with Spotify to browse five track suggestions at a time. Open a track in Spotify, skip it, undo a skip or reset the queue. Reloading fetches a fresh catalog snapshot and clears skips.
 
-## How suggestions work
+## Live discovery
+
+The React client calls `GET /api/discover` with the existing Express session. The server fetches ten top artists and up to 50 top tracks in parallel, then searches Spotify for up to ten tracks per artist for the first five artists concurrently. It checks artist IDs, prioritizes collaborations outside the top ten, excludes top track IDs and rotates between artists. Other familiar songs and alternate releases can still appear. Skips are local and do not retrain a model.
+
+This flow needs the configured Express server (including MongoDB at startup) and Spotify OAuth with user-top-read. It does not need Python or a model service. For local development start the server and client below and register the backend callback /auth/spotify/callback.
+
+## Project layout
+
+| Location | Responsibility |
+| --- | --- |
+| client/src/App.tsx | Sign-in, loading and errors |
+| client/src/components/TrackQueue.tsx and TopArtists.tsx | Queue controls and artist links |
+| server/routes/authRouter.js | Spotify authorization and callback |
+| server/routes/discover.js | Authenticated Spotify requests and errors |
+| server/services/discover.js | Catalog filtering and queue order |
+| server/routes/apiRouter.js and server/utils/recommendationCuration.js | Separate model endpoints and reranking |
+| server/tests and tests/test_prediction.py | Node tests and Python inference checks |
+
+For local Spotify login, use http://127.0.0.1:5173 and set PORT=8080, FRONTEND_URI=http://127.0.0.1:5173 and SPOTIFY_REDIRECT_URI=http://127.0.0.1:8080/auth/spotify/callback in server/.env. Register that exact callback in the Spotify app.
+
+## Separate LightFM prototype
 
 1. Express handles Spotify OAuth with PKCE and requests up to ten top artists through `GET /api/top_artists`.
 2. FastAPI exposes the training vocabulary at `GET /artists`. For `GET /predict?user_id=...`, pass an exact artist name from that list. Unknown names return 404.

@@ -5,7 +5,7 @@ const {
   getRecommendationDetails,
   jaccardSimilarity,
   rankCandidates
-} = require('./recommendationCuration');
+} = require('../utils/recommendationCuration');
 
 test('Jaccard measures overlap and handles empty sets', () => {
   assert.equal(jaccardSimilarity(new Set('abcde'), new Set('defgh')), 0.25);

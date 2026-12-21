@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "node --test utils/testRecommendationAlgorithm.js",
+    "test": "node --test tests/ranking.test.js tests/discovery.test.js",
     "start": "node index.js",
     "dev": "nodemon index.js"
   },
