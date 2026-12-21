@@ -110,8 +110,8 @@ print('created user-item matrix')
 with open(SAVE_DATASET_PATH, "wb") as f:
     pickle.dump({
         "dataset": dataset,
-        "num_items": len(users),
-        "num_users": len(items),
+        "num_items": len(items),
+        "num_users": len(users),
         "num_item_features": len(all_item_features)
     }, f)
 
